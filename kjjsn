@@ -1,0 +1,75 @@
+local Player = game.Players.LocalPlayer
+local GUI = Instance.new("ScreenGui", 
+local MainFrame = Instance.new("Frame", GUI)
+MainFrame.Size = UDim2.new(0, 400, 0, 300)
+MainFrame.Position = UDim2.new(0.5,-200,0.5,-150)
+MainFrame.BackgroundColor3 = Color3.fromRGB(25,25,25)
+MainFrame.Active = true
+MainFrame.Draggable = true
+local Tabs = {"Main","Movement","Combat","Misc"}
+local Pages = {}
+
+for i,v in pairs(Tabs) do
+    local Btn = Instance.new("TextButton", MainFrame)
+    Btn.Size = UDim2.new(0,90,0,30)
+    Btn.Position = UDim2.new(0,(i-1)*95,0,0)
+    Btn.Text = v
+    
+    local Page = Instance.new("Frame", MainFrame)
+    Page.Size = UDim2.new(1,0,1,-40)
+    Page.Position = UDim2.new(0,0,0,40)
+    Page.Visible = false
+    Pages[v] = Page
+    
+    Btn.MouseButton1Click:Connect(function()
+        for _,p in pairs(Pages) do p.Visible = false end
+        Page.Visible = true
+    end)
+end
+
+Pages["Main"].Visible = true
+local SpeedBtn = Instance.new("TextButton", Pages["Movement"])
+SpeedBtn.Size = UDim2.new(0,200,0,40)
+SpeedBtn.Position = UDim2.new(0.5,-100,0.2,0)
+SpeedBtn.Text = "Speed 60"
+SpeedBtn.MouseButton1Click:Connect(function()
+    Player.Character.Humanoid.WalkSpeed = 60
+end)
+
+local JumpBtn = Instance.new("TextButton", Pages["Movement"])
+JumpBtn.Size = UDim2.new(0,200,0,40)
+JumpBtn.Position = UDim2.new(0.5,-100,0.4,0)
+JumpBtn.Text = "Jump 90"
+JumpBtn.MouseButton1Click:Connect(function()
+    Player.Character.Humanoid.JumpPower = 90
+end)
+local Auto = false
+
+local AutoBtn = Instance.new("TextButton", Pages["Combat"])
+AutoBtn.Size = UDim2.new(0,200,0,40)
+AutoBtn.Position = UDim2.new(0.5,-100,0.3,0)
+AutoBtn.Text = "Toggle Auto Attack"
+
+AutoBtn.MouseButton1Click:Connect(function()
+    Auto = not Auto
+    while Auto do
+        wait(1)
+        local npc = workspace:FindFirstChild("Dummy")
+        if npc and npc:FindFirstChild("Humanoid") then
+            Player.Character.HumanoidRootPart.CFrame =
+                npc.HumanoidRootPart.CFrame * CFrame.new(0,0,3)
+            npc.Humanoid:TakeDamage(10)
+        end
+    end
+end)
+
+-- Misc Tab
+local TeleBtn = Instance.new("TextButton", Pages["Misc"])
+TeleBtn.Size = UDim2.new(0,200,0,40)
+TeleBtn.Position = UDim2.new(0.5,-100,0.3,0)
+TeleBtn.Text = "Teleport Spawn"
+
+TeleBtn.MouseButton1Click:Connect(function()
+    Player.Character.HumanoidRootPart.CFrame =
+        CFrame.new(0,10,0)
+end)
