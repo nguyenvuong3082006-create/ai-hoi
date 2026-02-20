@@ -1,5 +1,4 @@
 local player = game.Players.LocalPlayer
-local allowedUserId = 12345678 -- đổi thành UserId của bạn
 
 if player.UserId ~= allowedUserId then return end
 
